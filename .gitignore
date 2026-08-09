@@ -1,0 +1,24 @@
+# Secrets - contains FISH_API_KEY and voice IDs, never commit this
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Disposable per-run pipeline intermediates (see AGENTS.md / USER_MANUAL.md)
+work/
+
+# Finished videos - regenerable via the pipeline, not meant to live in git history
+output/
+
+# Gameplay source clips are large binaries (100s of MB each); keep the folder
+# tracked but not its contents, so the pipeline still finds an empty dir to fill
+assets/gameplays/*
+!assets/gameplays/.gitkeep
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db

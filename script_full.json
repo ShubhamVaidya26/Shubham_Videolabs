@@ -1,0 +1,44 @@
+{
+  "dialogue": [
+    {
+      "character": "Peter Griffin",
+      "sentence": "Stewie, did you know your empty Recycle Bin is actually the most dangerous place on your computer?"
+    },
+    {
+      "character": "Stewie Griffin",
+      "sentence": "Dangerous? Peter, it's empty! That's literally the entire point of emptying it!"
+    },
+    {
+      "character": "Peter Griffin",
+      "sentence": "That's the trick! When you empty it, your files aren't actually gone from your hard drive."
+    },
+    {
+      "character": "Stewie Griffin",
+      "sentence": "No way! Then what on earth happens when I hit delete?"
+    },
+    {
+      "character": "Peter Griffin",
+      "sentence": "It leaves behind hidden markers pointing right to your tax returns, passwords, and private photos."
+    },
+    {
+      "character": "Stewie Griffin",
+      "sentence": "So deleting the file just removes the location marker, not the actual data?!"
+    },
+    {
+      "character": "Peter Griffin",
+      "sentence": "Exactly! Hackers and thieves use free recovery tools to read those leftover markers and restore your files in seconds."
+    },
+    {
+      "character": "Stewie Griffin",
+      "sentence": "I deleted my bank statements last Tuesday! How do we actually fix this?!"
+    },
+    {
+      "character": "Peter Griffin",
+      "sentence": "Use Windows built-in secure delete! Open Command Prompt and type cipher /w:C."
+    },
+    {
+      "character": "Stewie Griffin",
+      "sentence": "Freaking wild! That permanently erases all hidden data trails and locks your digital front door! Hit follow for more tech security tips."
+    }
+  ]
+}
