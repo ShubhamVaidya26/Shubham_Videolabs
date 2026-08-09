@@ -1,6 +1,6 @@
-# DialogueLabs 🎬
+# VideoLabs 🎬
 
-DialogueLabs is an automated video generation pipeline designed to create high-quality, engaging short-form videos (e.g., TikToks, YouTube Shorts, Reels) from dialogue scripts. The pipeline integrates text-to-speech (TTS), character graphics, dynamic slide-in animations, custom sound effects, and karaoke-style burning-in captions over random gameplay backgrounds.
+VideoLabs is an automated video generation pipeline designed to create high-quality, engaging short-form videos (e.g., TikToks, YouTube Shorts, Reels) from dialogue scripts. The pipeline integrates text-to-speech (TTS), character graphics, dynamic slide-in animations, custom sound effects, and karaoke-style burning-in captions over random gameplay backgrounds.
 
 ---
 
