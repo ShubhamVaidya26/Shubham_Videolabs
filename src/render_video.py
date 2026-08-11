@@ -104,18 +104,18 @@ def render(timeline: list):
 
     # Pick a random start point in the gameplay clip so every render looks different.
     # Leave at least (duration + 5s) of video remaining after the start point.
+    # Using -ss as an input seek (before -i) is the most reliable method.
+    # No need for -stream_loop since our clip is always long enough after the seek.
     max_start = max(0.0, bg_duration - duration - 5.0)
     bg_start = round(random.uniform(0, max_start), 2) if max_start > 0 else 0.0
-    if bg_start > 0:
-        logger.info("Starting gameplay background at %.1fs (clip length=%.0fs)", bg_start, bg_duration)
+    logger.info(
+        "Background clip: %s | duration=%.0fs | start offset=%.1fs",
+        bg_path, bg_duration, bg_start,
+    )
 
     inputs = [
-        "-ss",
-        str(bg_start),
-        "-stream_loop",
-        "-1",
-        "-i",
-        bg_path,
+        "-ss", str(bg_start),
+        "-i", bg_path,
     ]
 
     png_input_index = {}
