@@ -108,9 +108,20 @@ def generate_line_audio(index: int, character: str, text: str) -> Path:
     body = {"text": text, "reference_id": voice_id, "format": "mp3"}
 
     logger.info("Generating audio for line %02d (%s): %s", index, character, text)
-    with requests.post(FISH_TTS_URL, headers=headers, json=body, stream=True, timeout=120) as response:
-        response.raise_for_status()
-        words = _parse_sse_stream(response, audio_path)
+    max_retries = 3
+    for attempt in range(1, max_retries + 1):
+        try:
+            with requests.post(FISH_TTS_URL, headers=headers, json=body, stream=True, timeout=120) as response:
+                response.raise_for_status()
+                words = _parse_sse_stream(response, audio_path)
+            break
+        except Exception as e:
+            if attempt < max_retries:
+                logger.warning("Attempt %d/%d failed for line %02d: %s. Retrying in %ds...", attempt, max_retries, index, e, attempt * 5)
+                import time
+                time.sleep(attempt * 5)
+            else:
+                raise
 
     if not words:
         logger.warning("Line %02d: no word timestamps returned, falling back to even split", index)

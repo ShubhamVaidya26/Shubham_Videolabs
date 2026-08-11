@@ -67,8 +67,18 @@ VIDEO_WIDTH = int(os.getenv("VIDEO_WIDTH", "1080"))
 VIDEO_HEIGHT = int(os.getenv("VIDEO_HEIGHT", "1920"))
 
 LINE_GAP_MS = int(os.getenv("LINE_GAP_MS", "300"))
+AUDIO_SPEED_FACTOR = float(os.getenv("AUDIO_SPEED_FACTOR", "1.0"))
+NORMALIZE_SPEECH = os.getenv("NORMALIZE_SPEECH", "true").lower() in ("true", "1", "yes")
+SPEECH_GAIN_DB = float(os.getenv("SPEECH_GAIN_DB", "0.0"))
+PETER_GAIN_DB = float(os.getenv("PETER_GAIN_DB", "0.0"))
+STEWIE_GAIN_DB = float(os.getenv("STEWIE_GAIN_DB", "0.0"))
+CHARACTER_GAIN_DB = {
+    "Peter Griffin": PETER_GAIN_DB,
+    "Stewie Griffin": STEWIE_GAIN_DB,
+}
 
 WORK_MAX_AGE_DAYS = float(os.getenv("WORK_MAX_AGE_DAYS", "2"))
+
 OUTPUT_MAX_AGE_DAYS = float(os.getenv("OUTPUT_MAX_AGE_DAYS", "15"))
 
 FFMPEG_BIN = os.getenv("FFMPEG_BIN", "ffmpeg")

@@ -25,6 +25,7 @@ def _ensure_clean_workspace(script_bytes: bytes):
     hash_marker = config.WORK_DIR / ".script_hash"
     digest = hashlib.sha256(script_bytes).hexdigest()
     if hash_marker.exists() and hash_marker.read_text().strip() == digest:
+        config.AUDIO_DIR.mkdir(parents=True, exist_ok=True)
         return
     if config.WORK_DIR.exists():
         logger.info("New/changed script detected, clearing work/ from previous run")
